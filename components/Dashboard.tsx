@@ -1,6 +1,7 @@
 "use client";
 import { useMemo } from "react";
 import { CATEGORIES, CATEGORY_COLORS, Category, Currency, Expense, dayLabel, money, monthKey, monthLabel, shiftMonth, todayISO } from "@/lib/expenses";
+import CloudHub from "@/components/cloud/CloudHub";
 
 type Props = { expenses: Expense[]; currency: Currency; onAdd: () => void; onSample: () => void };
 const compact = (n: number) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
@@ -52,6 +53,10 @@ export default function Dashboard({ expenses, currency, onAdd, onSample }: Props
 
   return (
     <div className="space-y-10">
+      <div className="flex justify-end">
+        <CloudHub expenses={expenses} />
+      </div>
+
       <section aria-labelledby="month-heading">
         <p id="month-heading" className="text-sm text-mute">Spent in {monthLabel(s.cur)}</p>
         <p className="mt-1 text-5xl font-semibold tabular-nums tracking-tight">{money(s.month, currency)}</p>
